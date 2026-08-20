@@ -19,6 +19,8 @@ export interface ViewSettingsProps {
 const ViewSettings: FC<ViewSettingsProps> = ({ routes }) => {
 const t = useTranslations("view-preview-view-settings");
 
+  const toggleViewSettingsLabel = showSettings ? t('buttons-hide-view-settings') : t('buttons-show-view-settings')
+
   const [showSettings, setShowSettings] = useState(false)
   const [currentTheme, setCurrentTheme] = useState<Themes>(getTheme())
 
@@ -58,9 +60,9 @@ const t = useTranslations("view-preview-view-settings");
         iconOnly
         onClick={() => setShowSettings(current => !current)}
         className={css.showHideButton}
-        title={showSettings ? 'Hide view settings' : 'Show view settings'}
+        title={toggleViewSettingsLabel}
         tooltipProps={{
-          content: showSettings ? 'Hide view settings' : 'Show view settings'
+          content: toggleViewSettingsLabel
         }}
       >
         <IconV2 name={showSettings ? 'xmark' : 'settings'} />

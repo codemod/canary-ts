@@ -91,23 +91,23 @@ const t = useTranslations("view-data-table-demo");
     () => [
       {
         accessorKey: 'name',
-        header: 'Name',
+        header: t('columns-name'),
         enableSorting: true,
         cell: info => <div className="font-medium">{String(info.getValue())}</div>
       },
       {
         accessorKey: 'email',
-        header: 'Email',
+        header: t('columns-email'),
         enableSorting: true
       },
       {
         accessorKey: 'role',
-        header: 'Role',
+        header: t('columns-role'),
         enableSorting: false
       },
       {
         accessorKey: 'status',
-        header: 'Status',
+        header: t('columns-status'),
         enableSorting: true,
         cell: info => {
           const status = String(info.getValue())
@@ -125,11 +125,11 @@ const t = useTranslations("view-data-table-demo");
       },
       {
         accessorKey: 'lastLogin',
-        header: 'Last Login',
+        header: t('columns-last-login'),
         enableSorting: true
       }
     ],
-    []
+    [t]
   )
 
   // This function would typically make an API call to fetch sorted data

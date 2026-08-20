@@ -72,67 +72,67 @@ const t = useTranslations("view-data-table-sticky-header-demo");
 
   const basicColumns: ColumnDef<Person>[] = useMemo(
     () => [
-      { id: 'name', accessorKey: 'name', header: 'Name', enableSorting: true },
-      { id: 'age', accessorKey: 'age', header: 'Age', enableSorting: true },
-      { id: 'visits', accessorKey: 'visits', header: 'Visits', enableSorting: true },
+      { id: 'name', accessorKey: 'name', header: t('columns-name'), enableSorting: true },
+      { id: 'age', accessorKey: 'age', header: t('columns-age'), enableSorting: true },
+      { id: 'visits', accessorKey: 'visits', header: t('columns-visits'), enableSorting: true },
       {
         id: 'status',
         accessorKey: 'status',
-        header: 'Status',
+        header: t('columns-status'),
         enableSorting: true,
         cell: info => statusBadge(info.getValue())
       },
-      { id: 'profileProgress', accessorKey: 'profileProgress', header: 'Profile Progress', enableSorting: true }
+      { id: 'profileProgress', accessorKey: 'profileProgress', header: t('columns-profile-progress'), enableSorting: true }
     ],
-    []
+    [t]
   )
 
   const groupedColumns: ColumnDef<Person>[] = useMemo(
     () => [
-      { id: 'name', accessorKey: 'name', header: 'Name', enableSorting: true },
+      { id: 'name', accessorKey: 'name', header: t('columns-name'), enableSorting: true },
       {
         id: 'info',
-        header: 'Info',
+        header: t('columns-info'),
         enableSorting: false,
         columns: [
-          { id: 'age', accessorKey: 'age', header: 'Age', enableSorting: true },
-          { id: 'visits', accessorKey: 'visits', header: 'Visits', enableSorting: true },
+          { id: 'age', accessorKey: 'age', header: t('columns-age'), enableSorting: true },
+          { id: 'visits', accessorKey: 'visits', header: t('columns-visits'), enableSorting: true },
           {
             id: 'status',
             accessorKey: 'status',
-            header: 'Status',
+            header: t('columns-status'),
             enableSorting: true,
             cell: info => statusBadge(info.getValue())
           },
-          { id: 'profileProgress', accessorKey: 'profileProgress', header: 'Profile Progress', enableSorting: true }
+          { id: 'profileProgress', accessorKey: 'profileProgress', header: t('columns-profile-progress'), enableSorting: true }
         ]
       }
     ],
-    []
+    [t]
   )
 
   const wideColumns: ColumnDef<Person>[] = useMemo(
     () => [
-      { id: 'name', accessorKey: 'name', header: 'Name', size: 180, enableSorting: true },
-      { id: 'age', accessorKey: 'age', header: 'Age', size: 140, enableSorting: true },
-      { id: 'visits', accessorKey: 'visits', header: 'Visits', size: 160, enableSorting: true },
+      { id: 'name', accessorKey: 'name', header: t('columns-name'), size: 180, enableSorting: true },
+      { id: 'age', accessorKey: 'age', header: t('columns-age'), size: 140, enableSorting: true },
+      { id: 'visits', accessorKey: 'visits', header: t('columns-visits'), size: 160, enableSorting: true },
       {
         id: 'profileProgress',
         accessorKey: 'profileProgress',
-        header: 'Profile Progress',
+        header: t('columns-profile-progress'),
         size: 200,
         enableSorting: true
       },
       {
         id: 'status',
         accessorKey: 'status',
-        header: 'Status',
+        header: t('columns-status'),
         size: 140,
         enableSorting: false,
         cell: info => statusBadge(info.getValue())
       }
     ],
-    []
+    [t]
   )
 
   return (
@@ -182,18 +182,24 @@ const t = useTranslations("view-data-table-sticky-header-demo");
                 onSortingChange={pinned.onSortingChange}
               />
             </div>
-            <Text variant="caption-light">{t('captions-column-pinning-state')}
-              <button
-                type="button"
-                className="underline"
-                onClick={() =>
-                  setColumnPinning(prev =>
-                    prev.left?.length || prev.right?.length
-                      ? { left: [], right: [] }
-                      : { left: ['name'], right: ['status'] }
-                  )
-                }
-              >{t('buttons-toggle-pinning')}</button>
+            <Text variant="caption-light">
+              {t('captions-column-pinning-state', {
+                togglePinning: chunks => (
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() =>
+                      setColumnPinning(prev =>
+                        prev.left?.length || prev.right?.length
+                          ? { left: [], right: [] }
+                          : { left: ['name'], right: ['status'] }
+                      )
+                    }
+                  >
+                    {chunks}
+                  </button>
+                )
+              })}
             </Text>
           </Layout.Vertical>
         </Layout.Vertical>

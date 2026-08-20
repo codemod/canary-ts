@@ -47,7 +47,11 @@ const t = useTranslations("view-gauge-demo");
             size="md"
             value={40}
             thresholds={{ poor: 50, fair: 80 }}
-            statusLabelMap={{ poor: 'At risk', fair: 'Watch', good: 'Healthy' }}
+            statusLabelMap={{
+              poor: t('statuses-at-risk'),
+              fair: t('statuses-watch-custom'),
+              good: t('statuses-healthy')
+            }}
             label={t('labels-custom')}
           />
           <Gauge
@@ -57,7 +61,7 @@ const t = useTranslations("view-gauge-demo");
             description={
               <Popover
                 triggerType="click"
-                title="Details"
+                title={t('popover-title-details')}
                 side="top"
                 align="center"
                 content={

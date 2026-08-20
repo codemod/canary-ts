@@ -176,12 +176,12 @@ const t = useTranslations("view-only-connector-details");
       <Page.Header
         isLoading={isLoading}
         backLink={{
-          linkText: 'Back to connectors',
+          linkText: t('navigation-back-to-connectors'),
           linkProps: { to: '/' }
         }}
         logoName="node-js"
-        title="harnessdocker"
-        description="Preconfigured Docker connector for use in Harness."
+        title={t('header-title-harnessdocker')}
+        description={t('descriptions-preconfigured-docker-connector-for-use-in-harness')}
         actions={actions}
       >
         <Layout.Flex wrap="wrap" gap="xs" align="baseline">
@@ -197,17 +197,17 @@ const t = useTranslations("view-only-connector-details");
           isLoading={isLoading}
           data={[
             {
-              label: 'Created',
+              label: t('stats-created'),
               value: <TimeAgoCard timestamp="Dec 6, 2024" />
             },
-            { label: 'Last updated', value: undefined },
+            { label: t('stats-last-updated'), value: undefined },
             {
-              label: 'Last status check',
+              label: t('stats-last-status-check'),
               value: <TimeAgoCard timestamp="Jun 6, 2025" />
             },
-            { label: 'Last successful check', value: undefined },
+            { label: t('stats-last-successful-check'), value: undefined },
             {
-              label: 'Connection status',
+              label: t('stats-connection-status'),
               value: (
                 <StatusBadge variant="status" theme="success">{t('status-success')}</StatusBadge>
               )
@@ -225,14 +225,14 @@ const t = useTranslations("view-only-connector-details");
         </Tabs.NavRoot>
 
         <Widgets.Root>
-          <Widgets.Item title="Connector details">
+          <Widgets.Item title={t('widgets-connector-details')}>
             {dataMock.map((props, index) => (
               <ViewOnly key={index} {...props} isLoading={isLoading} />
             ))}
           </Widgets.Item>
 
           <Widgets.Item
-            title="Activity history"
+            title={t('widgets-activity-history')}
             moreLink={{
               to: '/'
             }}
@@ -243,7 +243,7 @@ const t = useTranslations("view-only-connector-details");
           </Widgets.Item>
 
           <Widgets.Item
-            title="Secrets"
+            title={t('widgets-secrets')}
             moreLink={{
               to: '/'
             }}
@@ -275,7 +275,7 @@ const t = useTranslations("view-only-connector-details");
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
                   </Table.Cell>
                   <Table.Cell align="right" width="40">
-                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: 'Toggle Pin' }} />
+                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: t('tooltips-toggle-pin') }} />
                   </Table.Cell>
                 </Table.Row>
                 <Table.Row>
@@ -293,7 +293,7 @@ const t = useTranslations("view-only-connector-details");
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
                   </Table.Cell>
                   <Table.Cell align="right" width="40">
-                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: 'Toggle Pin' }} />
+                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: t('tooltips-toggle-pin') }} />
                   </Table.Cell>
                 </Table.Row>
                 <Table.Row>
@@ -311,7 +311,7 @@ const t = useTranslations("view-only-connector-details");
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
                   </Table.Cell>
                   <Table.Cell align="right" width="40">
-                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: 'Toggle Pin' }} />
+                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: t('tooltips-toggle-pin') }} />
                   </Table.Cell>
                 </Table.Row>
                 <Table.Row>
@@ -329,7 +329,7 @@ const t = useTranslations("view-only-connector-details");
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
                   </Table.Cell>
                   <Table.Cell align="right" width="40">
-                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: 'Toggle Pin' }} />
+                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: t('tooltips-toggle-pin') }} />
                   </Table.Cell>
                 </Table.Row>
                 <Table.Row>
@@ -347,7 +347,7 @@ const t = useTranslations("view-only-connector-details");
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
                   </Table.Cell>
                   <Table.Cell align="right" width="40">
-                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: 'Toggle Pin' }} />
+                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: t('tooltips-toggle-pin') }} />
                   </Table.Cell>
                 </Table.Row>
                 <Table.Row>
@@ -365,7 +365,7 @@ const t = useTranslations("view-only-connector-details");
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
                   </Table.Cell>
                   <Table.Cell align="right" width="40">
-                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: 'Toggle Pin' }} />
+                    <Toggle prefixIcon="pin" iconOnly tooltipProps={{ content: t('tooltips-toggle-pin') }} />
                   </Table.Cell>
                 </Table.Row>
               </Table.Body>

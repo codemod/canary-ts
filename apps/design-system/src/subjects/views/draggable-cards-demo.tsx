@@ -28,11 +28,11 @@ const t = useTranslations("view-draggable-cards-demo");
           <MoreActionsTooltip
             actions={[
               {
-                title: 'Action 1',
+                title: t('actions-action-1-title'),
                 onClick: () => {}
               },
               {
-                title: 'Action 2',
+                title: t('actions-action-2-title'),
                 onClick: () => {}
               }
             ]}
@@ -43,10 +43,10 @@ const t = useTranslations("view-draggable-cards-demo");
         <div>
           <Select
             options={[
-              { label: 'AWS', value: 'aws' },
-              { label: 'GCP', value: 'gcp' },
-              { label: 'Azure', value: 'azure' },
-              { label: 'Kubernetes', value: 'k8s' }
+              { label: t('options-aws-label'), value: 'aws' },
+              { label: t('options-gcp-label'), value: 'gcp' },
+              { label: t('options-azure-label'), value: 'azure' },
+              { label: t('options-kubernetes-label'), value: 'k8s' }
             ]}
             placeholder={t('forms-infrastructure-select-placeholder')}
             onChange={() => {}}
@@ -67,13 +67,13 @@ const t = useTranslations("view-draggable-cards-demo");
     },
     {
       id: '2',
-      title: 'Second Card',
-      description: 'This is the second card. Try reordering it.'
+      title: t('cards-second-card-title'),
+      description: t('cards-second-card-description')
     },
     {
       id: '3',
-      title: 'Third Card',
-      description: 'This is the third card. Drag and drop to reorder.'
+      title: t('cards-third-card-title'),
+      description: t('cards-third-card-description')
     }
   ])
 

@@ -3,31 +3,18 @@ import { useEffect, useState } from 'react'
 
 import { Button, Layout, Text, WaterfallProgress } from '@harnessio/ui/components'
 
-const WaterfallProgressDemo = () => {
-const t = useTranslations("view-waterfall-progress-demo");
+type StageTooltipProps = {
+  label: string
+  durationMs: number
+  start?: string
+  end?: string
+  range?: string
+}
 
-  const [value, setValue] = useState(50)
-  const [startOffset, setStartOffset] = useState(10)
-  const [inProgress, setInProgress] = useState(false)
-  const [segmentValue, setSegmentValue] = useState(0)
-  const [segmentKey, setSegmentKey] = useState(0)
+const StageTooltip = ({ label, durationMs, start = '0:00', end = '0:10', range = '0% - 10%' }: StageTooltipProps) => {
+  const t = useTranslations("view-waterfall-progress-demo")
 
-  const StageTooltip = ({
-    label,
-    durationMs,
-    start = '0:00',
-    end = '0:10',
-    range = '0% - 10%'
-  }: {
-    label: string
-    durationMs: number
-    start?: string
-    end?: string
-    range?: string
-  }) =>  {
-const t = useTranslations("view-waterfall-progress-demo");
-
-return (
+  return (
     <div className="min-w-[260px] grid gap-cn-sm">
       <div className="flex items-center gap-cn-xs">
         <span className="size-2 rounded-cn-full bg-cn-success-primary" />
@@ -36,7 +23,7 @@ return (
 
       <div className="grid grid-cols-[auto_1fr] gap-x-cn-md gap-y-cn-2xs">
         <Text color="foreground-3">{t('tooltip-labels-duration')}</Text>
-        <Text>{t('tooltip-values-duration-ms', { "durationMsToLocaleString": durationMs.toLocaleString() })}</Text>
+        <Text>{t('tooltip-values-duration-ms', { durationMs: durationMs.toLocaleString() })}</Text>
         <Text color="foreground-3">{t('tooltip-labels-start-time')}</Text>
         <Text>{start}</Text>
         <Text color="foreground-3">{t('tooltip-labels-end-time')}</Text>
@@ -47,6 +34,15 @@ return (
     </div>
   )
 }
+
+const WaterfallProgressDemo = () => {
+const t = useTranslations("view-waterfall-progress-demo");
+
+  const [value, setValue] = useState(50)
+  const [startOffset, setStartOffset] = useState(10)
+  const [inProgress, setInProgress] = useState(false)
+  const [segmentValue, setSegmentValue] = useState(0)
+  const [segmentKey, setSegmentKey] = useState(0)
 
   // Helper: reliably trigger a width transition by ensuring the browser
   // applies width: 0% first, then grows to 10% on the next frame.
@@ -136,7 +132,7 @@ return (
           startOffset={45}
           theme="warning"
           label={t('sections-interactive-animated-segment-label')}
-          tooltipContent={<StageTooltip label="Pre-deployment" durationMs={10000} range="45% - 55%" />}
+          tooltipContent={<StageTooltip label={t('tooltip-stage-label-pre-deployment')} durationMs={10000} range="45% - 55%" />}
           tooltipProps={{
             side: 'bottom',
             align: 'center'

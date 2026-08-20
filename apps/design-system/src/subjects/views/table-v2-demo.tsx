@@ -59,6 +59,19 @@ const users: User[] = [
 export const TableV2Demo: React.FC = () => {
 const t = useTranslations("view-table-v2-demo");
 
+  const roleLabels: Record<User['role'], string> = {
+    Admin: t('roles-admin'),
+    Developer: t('roles-developer'),
+    Designer: t('roles-designer'),
+    'Product Manager': t('roles-product-manager')
+  }
+
+  const statusLabels: Record<User['status'], string> = {
+    active: t('statuses-active'),
+    inactive: t('statuses-inactive'),
+    pending: t('statuses-pending')
+  }
+
   return (
     <SandboxLayout.Main className="items-center justify-center">
       <SandboxLayout.Content className="max-w-[600px] items-center justify-center">
@@ -77,8 +90,8 @@ const t = useTranslations("view-table-v2-demo");
               <Table.Row key={user.id}>
                 <Table.Cell className="font-medium">{user.name}</Table.Cell>
                 <Table.Cell>{user.email}</Table.Cell>
-                <Table.Cell>{user.role}</Table.Cell>
-                <Table.Cell>{user.status}</Table.Cell>
+                <Table.Cell>{roleLabels[user.role]}</Table.Cell>
+                <Table.Cell>{statusLabels[user.status]}</Table.Cell>
                 <Table.Cell>{user.lastLogin}</Table.Cell>
               </Table.Row>
             ))}
