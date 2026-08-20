@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from 'react'
 
 import type { ColumnDef, ColumnPinningState, OnChangeFn, SortingState } from '@tanstack/react-table'
@@ -61,6 +62,8 @@ const useClientSorting = (data: Person[]) => {
 }
 
 export const DataTableStickyHeaderDemo: React.FC = () => {
+const t = useTranslations("view-data-table-sticky-header-demo");
+
   const basic = useClientSorting(people)
   const grouped = useClientSorting(people)
   const pinned = useClientSorting(people)
@@ -137,10 +140,8 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
       <SandboxLayout.Content className="w-full max-w-[900px] justify-center">
         <Layout.Vertical gap="2xl" className="w-full">
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Sticky header</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Scroll the table body — the header stays pinned and opaque, including on sortable-header hover.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-sticky-header')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-sticky-header-behavior')}</Text>
             <DataTable<Person>
               columns={basicColumns}
               data={basic.sortedData}
@@ -153,11 +154,8 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Sticky grouped headers</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Both header rows stick with a continuous opaque background — body rows must not show through the gap
-              between the group row and the leaf row.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-sticky-grouped-headers')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-sticky-grouped-headers-behavior')}</Text>
             <DataTable<Person>
               columns={groupedColumns}
               data={grouped.sortedData}
@@ -170,11 +168,8 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Sticky header + pinned columns</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Scroll vertically and horizontally — the header and the pinned columns stay in place, and the top-left
-              corner cells layer above both.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-sticky-header-with-pinned-columns')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-sticky-header-with-pinned-columns-behavior')}</Text>
             <div style={{ width: 640, maxWidth: '100%' }}>
               <DataTable<Person>
                 columns={wideColumns}
@@ -187,8 +182,7 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
                 onSortingChange={pinned.onSortingChange}
               />
             </div>
-            <Text variant="caption-light">
-              Column pinning: left [&quot;name&quot;], right [&quot;status&quot;] —{' '}
+            <Text variant="caption-light">{t('captions-column-pinning-state')}
               <button
                 type="button"
                 className="underline"
@@ -199,9 +193,7 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
                       : { left: ['name'], right: ['status'] }
                   )
                 }
-              >
-                toggle pinning
-              </button>
+              >{t('buttons-toggle-pinning')}</button>
             </Text>
           </Layout.Vertical>
         </Layout.Vertical>

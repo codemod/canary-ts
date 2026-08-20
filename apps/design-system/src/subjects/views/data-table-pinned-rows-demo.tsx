@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from 'react'
 
 import type { ColumnDef, ColumnPinningState, RowPinningState } from '@tanstack/react-table'
@@ -73,6 +74,8 @@ const useSalesColumns = (): ColumnDef<Sale>[] =>
   )
 
 export const DataTablePinnedRowsDemo: React.FC = () => {
+const t = useTranslations("view-data-table-pinned-rows-demo");
+
   const columns = useSalesColumns()
 
   const tallData = useMemo(() => [...sales, buildGrandTotal(sales)], [])
@@ -87,10 +90,8 @@ export const DataTablePinnedRowsDemo: React.FC = () => {
       <SandboxLayout.Content className="w-full max-w-[900px] justify-center">
         <Layout.Vertical gap="2xl" className="w-full">
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Grand total pinned to the bottom</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Scroll the body — the grand total row stays pinned to the bottom of the viewport, below the sticky header.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-grand-total-pinned-bottom')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-grand-total-pinned-bottom-behavior')}</Text>
             <DataTable<Sale>
               columns={columns}
               data={tallData}
@@ -103,12 +104,8 @@ export const DataTablePinnedRowsDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Short table</Text>
-            <Text variant="body-normal" color="foreground-3">
-              With fewer rows than the viewport (2 rows in a 480px viewport), whitespace opens between the body rows and
-              the pinned total instead of the total collapsing up against the last row. The total anchors to the bottom
-              of the viewport box.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-short-table')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-short-table-bottom-anchor-spacing')}</Text>
             <div style={{ height: 480, border: '1px dashed var(--cn-border-2)', borderRadius: 8, overflow: 'hidden' }}>
               <DataTable<Sale>
                 columns={columns}
@@ -123,11 +120,8 @@ export const DataTablePinnedRowsDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Row + column pinning — grand total corner</Text>
-            <Text variant="body-normal" color="foreground-3">
-              The Product column is pinned left and the Total column right. Scroll both axes — the bottom-left and
-              bottom-right corner cells of the pinned row layer above both directions.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-row-and-column-pinning-grand-total-corner')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-row-and-column-pinning-corner-layering')}</Text>
             <div style={{ width: 680, maxWidth: '100%' }}>
               <DataTable<Sale>
                 columns={columns}
@@ -143,11 +137,8 @@ export const DataTablePinnedRowsDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">With pagination</Text>
-            <Text variant="body-normal" color="foreground-3">
-              The grand total stays pinned on every page (keepPinnedRows), and the pagination bar stays parked below the
-              scroll viewport.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-with-pagination')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-pagination-keeps-pinned-grand-total')}</Text>
             <DataTable<Sale>
               columns={columns}
               data={tallData}
@@ -161,11 +152,8 @@ export const DataTablePinnedRowsDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Short table + left and right pinned columns</Text>
-            <Text variant="body-normal" color="foreground-3">
-              The full combination: few rows (spacer gap), sticky header, and both column edges pinned. Scroll both axes
-              and watch both grand-total corner cells.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-short-table-with-left-and-right-pinned-columns')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-short-table-pinned-columns-full-combination')}</Text>
             <div style={{ width: 680, maxWidth: '100%' }}>
               <DataTable<Sale>
                 columns={columns}

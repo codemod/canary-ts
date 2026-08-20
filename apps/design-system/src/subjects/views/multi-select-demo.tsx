@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useState } from 'react'
 
 import { MultiSelect, MultiSelectOption } from '@harnessio/ui/components'
@@ -17,6 +18,8 @@ const OPTIONS: MultiSelectOption[] = [
 ]
 
 export const MultipleSelectorWithDisabledOption = () => {
+const t = useTranslations("view-multi-select-demo");
+
   const [value, setValue] = useState<MultiSelectOption[]>([OPTIONS[0]])
   return (
     <>
@@ -24,7 +27,7 @@ export const MultipleSelectorWithDisabledOption = () => {
         onChange={options => setValue(options)}
         value={value}
         options={OPTIONS}
-        placeholder="Select frameworks you like..."
+        placeholder={t('placeholders-select-frameworks-you-like')}
         // isLoading
         // disabled
       />

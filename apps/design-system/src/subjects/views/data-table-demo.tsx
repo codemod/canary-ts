@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from 'react'
 
 import type { ColumnDef, ExpandedState, OnChangeFn, Row, RowSelectionState, SortingState } from '@tanstack/react-table'
@@ -52,6 +53,8 @@ const users: User[] = [
 ]
 
 export const DataTableDemo: React.FC = () => {
+const t = useTranslations("view-data-table-demo");
+
   // Row selection state
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
@@ -78,7 +81,7 @@ export const DataTableDemo: React.FC = () => {
     const user = row.original
     return (
       <div className="py-cn-3xs">
-        <p>This is a placeholder for expanded content for {user.name}</p>
+        <p>{t('messages-expanded-row-placeholder', { "userName": user.name })}</p>
       </div>
     )
   }

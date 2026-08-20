@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from 'react'
 
 import {
@@ -142,6 +143,8 @@ const dataMock: ViewOnlyProps[] = [
 ]
 
 export const ViewOnlyView = () => {
+const t = useTranslations("view-only-connector-details");
+
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -156,9 +159,7 @@ export const ViewOnlyView = () => {
 
   const actions = (
     <>
-      <Button onClick={() => console.log('Click')} disabled={isLoading}>
-        Test Connection
-      </Button>
+      <Button onClick={() => console.log('Click')} disabled={isLoading}>{t('buttons-test-connection')}</Button>
       <MoreActionsTooltip
         actions={[
           { title: 'Action 1', onClick: () => console.log('Action 1') },
@@ -184,7 +185,7 @@ export const ViewOnlyView = () => {
         actions={actions}
       >
         <Layout.Flex wrap="wrap" gap="xs" align="baseline">
-          <Text color="foreground-3">Labels:</Text>
+          <Text color="foreground-3">{t('labels-labels')}</Text>
           <Tag variant="secondary" value="connector" theme="violet" />
           <Tag variant="secondary" value="new" theme="violet" />
           <Tag variant="secondary" value="main" theme="violet" />
@@ -208,9 +209,7 @@ export const ViewOnlyView = () => {
             {
               label: 'Connection status',
               value: (
-                <StatusBadge variant="status" theme="success">
-                  Success
-                </StatusBadge>
+                <StatusBadge variant="status" theme="success">{t('status-success')}</StatusBadge>
               )
             }
           ]}
@@ -219,9 +218,9 @@ export const ViewOnlyView = () => {
       <Page.Content>
         <Tabs.NavRoot defaultValue="/dashboard">
           <Tabs.List variant="overlined" className="mb-cn-3xl">
-            <Tabs.Trigger value="/dashboard">Сonfiguration</Tabs.Trigger>
-            <Tabs.Trigger value="/analytics">References</Tabs.Trigger>
-            <Tabs.Trigger value="/reports">Activity History</Tabs.Trigger>
+            <Tabs.Trigger value="/dashboard">{t('tabs-configuration')}</Tabs.Trigger>
+            <Tabs.Trigger value="/analytics">{t('tabs-references')}</Tabs.Trigger>
+            <Tabs.Trigger value="/reports">{t('tabs-activity-history')}</Tabs.Trigger>
           </Tabs.List>
         </Tabs.NavRoot>
 
@@ -253,10 +252,10 @@ export const ViewOnlyView = () => {
             <Table.Root>
               <Table.Header>
                 <Table.Row>
-                  <Table.Head>Event</Table.Head>
-                  <Table.Head>Type</Table.Head>
-                  <Table.Head>Scope</Table.Head>
-                  <Table.Head>Created</Table.Head>
+                  <Table.Head>{t('table-headers-event')}</Table.Head>
+                  <Table.Head>{t('table-headers-type')}</Table.Head>
+                  <Table.Head>{t('table-headers-scope')}</Table.Head>
+                  <Table.Head>{t('table-headers-created')}</Table.Head>
                   <Table.Head />
                 </Table.Row>
               </Table.Header>
@@ -265,14 +264,12 @@ export const ViewOnlyView = () => {
                   <Table.Cell>
                     <Layout.Flex direction="row" gap="xs" align="center">
                       <LogoV2 name="servicenow" />
-                      <Text color="foreground-1" variant="body-strong">
-                        secretfile
-                      </Text>
+                      <Text color="foreground-1" variant="body-strong">{t('table-rows-secretfile-name')}</Text>
                     </Layout.Flex>
                   </Table.Cell>
-                  <Table.Cell>Pipeline</Table.Cell>
+                  <Table.Cell>{t('table-rows-secretfile-type-pipeline')}</Table.Cell>
                   <Table.Cell>
-                    <Link to="/">default_project</Link>
+                    <Link to="/">{t('table-rows-secretfile-scope-default-project')}</Link>
                   </Table.Cell>
                   <Table.Cell>
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
@@ -285,14 +282,12 @@ export const ViewOnlyView = () => {
                   <Table.Cell>
                     <Layout.Flex direction="row" gap="xs" align="center">
                       <LogoV2 name="android" />
-                      <Text color="foreground-1" variant="body-strong">
-                        testsecret
-                      </Text>
+                      <Text color="foreground-1" variant="body-strong">{t('table-rows-testsecret-name')}</Text>
                     </Layout.Flex>
                   </Table.Cell>
-                  <Table.Cell>Secret</Table.Cell>
+                  <Table.Cell>{t('table-rows-testsecret-type-secret')}</Table.Cell>
                   <Table.Cell>
-                    <Link to="/">default_project</Link>
+                    <Link to="/">{t('table-rows-testsecret-scope-default-project')}</Link>
                   </Table.Cell>
                   <Table.Cell>
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
@@ -305,14 +300,12 @@ export const ViewOnlyView = () => {
                   <Table.Cell>
                     <Layout.Flex direction="row" gap="xs" align="center">
                       <LogoV2 name="argo" />
-                      <Text color="foreground-1" variant="body-strong">
-                        jamiegit
-                      </Text>
+                      <Text color="foreground-1" variant="body-strong">{t('table-rows-jamiegit-name')}</Text>
                     </Layout.Flex>
                   </Table.Cell>
-                  <Table.Cell>Service</Table.Cell>
+                  <Table.Cell>{t('table-rows-jamiegit-type-service')}</Table.Cell>
                   <Table.Cell>
-                    <Link to="/">default_project</Link>
+                    <Link to="/">{t('table-rows-jamiegit-scope-default-project')}</Link>
                   </Table.Cell>
                   <Table.Cell>
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
@@ -325,14 +318,12 @@ export const ViewOnlyView = () => {
                   <Table.Cell>
                     <Layout.Flex direction="row" gap="xs" align="center">
                       <LogoV2 name="artifactory" />
-                      <Text color="foreground-1" variant="body-strong">
-                        nofar123
-                      </Text>
+                      <Text color="foreground-1" variant="body-strong">{t('table-rows-nofar123-name')}</Text>
                     </Layout.Flex>
                   </Table.Cell>
-                  <Table.Cell>Template</Table.Cell>
+                  <Table.Cell>{t('table-rows-nofar123-type-template')}</Table.Cell>
                   <Table.Cell>
-                    <Link to="/">default_project</Link>
+                    <Link to="/">{t('table-rows-nofar123-scope-default-project')}</Link>
                   </Table.Cell>
                   <Table.Cell>
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
@@ -345,14 +336,12 @@ export const ViewOnlyView = () => {
                   <Table.Cell>
                     <Layout.Flex direction="row" gap="xs" align="center">
                       <LogoV2 name="android" />
-                      <Text color="foreground-1" variant="body-strong">
-                        nofarb
-                      </Text>
+                      <Text color="foreground-1" variant="body-strong">{t('table-rows-nofarb-name')}</Text>
                     </Layout.Flex>
                   </Table.Cell>
-                  <Table.Cell>Secret</Table.Cell>
+                  <Table.Cell>{t('table-rows-nofarb-type-secret')}</Table.Cell>
                   <Table.Cell>
-                    <Link to="/">default_project</Link>
+                    <Link to="/">{t('table-rows-nofarb-scope-default-project')}</Link>
                   </Table.Cell>
                   <Table.Cell>
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />
@@ -365,14 +354,12 @@ export const ViewOnlyView = () => {
                   <Table.Cell>
                     <Layout.Flex direction="row" gap="xs" align="center">
                       <LogoV2 name="servicenow" />
-                      <Text color="foreground-1" variant="body-strong">
-                        githubtoken
-                      </Text>
+                      <Text color="foreground-1" variant="body-strong">{t('table-rows-githubtoken-name')}</Text>
                     </Layout.Flex>
                   </Table.Cell>
-                  <Table.Cell>Pipeline</Table.Cell>
+                  <Table.Cell>{t('table-rows-githubtoken-type-pipeline')}</Table.Cell>
                   <Table.Cell>
-                    <Link to="/">default_project</Link>
+                    <Link to="/">{t('table-rows-githubtoken-scope-default-project')}</Link>
                   </Table.Cell>
                   <Table.Cell>
                     <TimeAgoCard timestamp="Dec 6, 2024" textProps={{ wrap: 'nowrap' }} />

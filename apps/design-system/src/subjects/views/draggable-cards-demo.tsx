@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useState } from 'react'
 
 import {
@@ -12,6 +13,8 @@ import {
 } from '@harnessio/ui/components'
 
 export const DraggableCardsDemo = () => {
+const t = useTranslations("view-draggable-cards-demo");
+
   // Sample card data
   const [cards, setCards] = useState<CardData[]>([
     {
@@ -20,7 +23,7 @@ export const DraggableCardsDemo = () => {
         <div className="flex w-full items-center justify-between">
           <span className="flex items-center">
             <IconV2 name="ai" size="md" />
-            <span className="ml-cn-xs">First Card</span>
+            <span className="ml-cn-xs">{t('cards-first-card-title')}</span>
           </span>
           <MoreActionsTooltip
             actions={[
@@ -45,17 +48,17 @@ export const DraggableCardsDemo = () => {
               { label: 'Azure', value: 'azure' },
               { label: 'Kubernetes', value: 'k8s' }
             ]}
-            placeholder="Select infrastructure"
+            placeholder={t('forms-infrastructure-select-placeholder')}
             onChange={() => {}}
-            label="Infrastructure Settings"
+            label={t('forms-infrastructure-settings-label')}
           />
 
           <Accordion.Root type="single" collapsible>
             <Accordion.Item value="advanced">
-              <Accordion.Trigger>Advanced Settings</Accordion.Trigger>
+              <Accordion.Trigger>{t('accordion-advanced-settings-trigger')}</Accordion.Trigger>
               <Accordion.Content>
-                <Checkbox id="enable-monitoring" label="Enable monitoring" />
-                <Checkbox id="auto-scaling" label="Enable auto-scaling" />
+                <Checkbox id="enable-monitoring" label={t('checkboxes-enable-monitoring-label')} />
+                <Checkbox id="auto-scaling" label={t('checkboxes-enable-auto-scaling-label')} />
               </Accordion.Content>
             </Accordion.Item>
           </Accordion.Root>
@@ -76,10 +79,10 @@ export const DraggableCardsDemo = () => {
 
   return (
     <Drawer.Root>
-      <Drawer.Trigger>Open</Drawer.Trigger>
+      <Drawer.Trigger>{t('buttons-open')}</Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Header>
-          <Drawer.Title>Environment</Drawer.Title>
+          <Drawer.Title>{t('headings-environment')}</Drawer.Title>
         </Drawer.Header>
         <Drawer.Body>
           <DraggableCardList cards={cards} setCards={setCards} />

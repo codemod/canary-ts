@@ -1,56 +1,59 @@
+import { useTranslations } from "next-intl";
 import { Gauge, Layout, Popover, Text } from '@harnessio/ui/components'
 
 const GaugeDemo = () => {
+const t = useTranslations("view-gauge-demo");
+
   return (
     <Layout.Flex direction="column" gapY="xl" className="p-cn-xl max-w-[960px]">
-      <Text variant="heading-section">Gauge Demo</Text>
+      <Text variant="heading-section">{t('headings-gauge-demo')}</Text>
 
       <Layout.Flex direction="column" gapY="md">
-        <Text variant="body-strong">Sizes</Text>
+        <Text variant="body-strong">{t('sections-sizes')}</Text>
         <Layout.Flex gapX="lg" wrap="wrap" align="end">
-          <Gauge size="3xs" value={65} label="Score" showValue={false} />
-          <Gauge size="2xs" value={65} label="Score" />
-          <Gauge size="xs" value={65} label="Score" />
-          <Gauge size="sm" value={65} label="Score" />
-          <Gauge size="md" value={65} label="Score" />
-          <Gauge size="lg" value={65} label="Score" />
+          <Gauge size="3xs" value={65} label={t('labels-score-3xs')} showValue={false} />
+          <Gauge size="2xs" value={65} label={t('labels-score-2xs')} />
+          <Gauge size="xs" value={65} label={t('labels-score-xs')} />
+          <Gauge size="sm" value={65} label={t('labels-score-sm')} />
+          <Gauge size="md" value={65} label={t('labels-score-md')} />
+          <Gauge size="lg" value={65} label={t('labels-score-lg')} />
         </Layout.Flex>
       </Layout.Flex>
 
       <Layout.Flex direction="column" gapY="md">
-        <Text variant="body-strong">Status (auto)</Text>
+        <Text variant="body-strong">{t('sections-status-auto')}</Text>
         <Layout.Flex gapX="lg" wrap="wrap">
-          <Gauge size="md" value={15} label="Score" />
-          <Gauge size="md" value={65} label="Score" />
-          <Gauge size="md" value={85} label="Score" />
+          <Gauge size="md" value={15} label={t('labels-score-low-status')} />
+          <Gauge size="md" value={65} label={t('labels-score-medium-status')} />
+          <Gauge size="md" value={85} label={t('labels-score-high-status')} />
         </Layout.Flex>
       </Layout.Flex>
 
       <Layout.Flex direction="column" gapY="md">
-        <Text variant="body-strong">Value formats</Text>
+        <Text variant="body-strong">{t('sections-value-formats')}</Text>
         <Layout.Flex gapX="lg" wrap="wrap">
-          <Gauge size="lg" value={85} label="Percent" />
-          <Gauge size="lg" value={1.5} max={10} valueFormat="fraction" precision={1} label="Fraction" />
-          <Gauge size="lg" value={72} valueFormat="score" label="Score" />
+          <Gauge size="lg" value={85} label={t('labels-percent')} />
+          <Gauge size="lg" value={1.5} max={10} valueFormat="fraction" precision={1} label={t('labels-fraction')} />
+          <Gauge size="lg" value={72} valueFormat="score" label={t('labels-score-format')} />
         </Layout.Flex>
       </Layout.Flex>
 
       <Layout.Flex direction="column" gapY="md">
-        <Text variant="body-strong">Explicit status and custom description</Text>
+        <Text variant="body-strong">{t('sections-explicit-status-custom-description')}</Text>
         <Layout.Flex gapX="lg" wrap="wrap">
-          <Gauge size="md" value={50} status="poor" label="Forced poor" />
-          <Gauge size="md" value={15} status="none" label="Neutral" />
+          <Gauge size="md" value={50} status="poor" label={t('labels-forced-poor')} />
+          <Gauge size="md" value={15} status="none" label={t('labels-neutral')} />
           <Gauge
             size="md"
             value={40}
             thresholds={{ poor: 50, fair: 80 }}
             statusLabelMap={{ poor: 'At risk', fair: 'Watch', good: 'Healthy' }}
-            label="Custom"
+            label={t('labels-custom')}
           />
           <Gauge
             size="md"
             value={65}
-            label="Popover"
+            label={t('labels-popover')}
             description={
               <Popover
                 triggerType="click"
@@ -59,15 +62,13 @@ const GaugeDemo = () => {
                 align="center"
                 content={
                   <Layout.Flex direction="column" gapY="2xs" className="p-cn-xs">
-                    <Text variant="caption-normal">Open issues: 4</Text>
-                    <Text variant="caption-normal">Fixed this week: 2</Text>
+                    <Text variant="caption-normal">{t('descriptions-open-issues-count')}</Text>
+                    <Text variant="caption-normal">{t('descriptions-fixed-this-week-count')}</Text>
                   </Layout.Flex>
                 }
               >
                 <button type="button" className="underline decoration-dotted underline-offset-2">
-                  <Text variant="caption-normal" color="warning" align="center">
-                    Watch
-                  </Text>
+                  <Text variant="caption-normal" color="warning" align="center">{t('statuses-watch')}</Text>
                 </button>
               </Popover>
             }
@@ -75,15 +76,11 @@ const GaugeDemo = () => {
           <Gauge
             size="md"
             value={85}
-            label="Score"
+            label={t('labels-score-with-description')}
             description={
               <Layout.Flex direction="column" gapY="2xs" align="center">
-                <Text variant="caption-normal" color="success" align="center">
-                  Good
-                </Text>
-                <Text variant="caption-normal" color="foreground-3" align="center">
-                  Updated 5 min ago
-                </Text>
+                <Text variant="caption-normal" color="success" align="center">{t('statuses-good')}</Text>
+                <Text variant="caption-normal" color="foreground-3" align="center">{t('descriptions-updated-5-min-ago')}</Text>
               </Layout.Flex>
             }
           />

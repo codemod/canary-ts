@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { FC, PropsWithChildren } from 'react'
 
 import { Breadcrumb, Topbar } from '@harnessio/ui/components'
@@ -9,6 +10,8 @@ const RootViewWrapper: FC<PropsWithChildren<Omit<AppViewWrapperProps, 'breadcrum
   asChild,
   childrenWrapperClassName
 }) => {
+const t = useTranslations("view-preview-root-view-wrapper");
+
   return (
     <AppViewWrapper
       asChild={asChild}
@@ -19,14 +22,14 @@ const RootViewWrapper: FC<PropsWithChildren<Omit<AppViewWrapperProps, 'breadcrum
             <Breadcrumb.Root className="select-none">
               <Breadcrumb.List>
                 <Breadcrumb.Item>
-                  <Breadcrumb.Link href="#">Lorem</Breadcrumb.Link>
+                  <Breadcrumb.Link href="#">{t('breadcrumbs-primary-link')}</Breadcrumb.Link>
                 </Breadcrumb.Item>
                 <Breadcrumb.Separator />
                 <Breadcrumb.Item>
-                  <Breadcrumb.Link href="#">Ipsum</Breadcrumb.Link>
+                  <Breadcrumb.Link href="#">{t('breadcrumbs-secondary-link')}</Breadcrumb.Link>
                 </Breadcrumb.Item>
                 <Breadcrumb.Separator />
-                <Breadcrumb.Item>Dolor</Breadcrumb.Item>
+                <Breadcrumb.Item>{t('breadcrumbs-current-page')}</Breadcrumb.Item>
               </Breadcrumb.List>
             </Breadcrumb.Root>
           </Topbar.Left>
