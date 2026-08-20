@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   AnyContainerNodeType,
   CanvasProvider,
@@ -116,6 +117,8 @@ export function ApprovalStepNodeComponent({
   node,
   mode
 }: { node: LeafNodeInternalType<ApprovalNodeDataType> } & NodeProps) {
+const t = useTranslations("view-execution-pipeline-graph");
+
   const { name } = node.data
   const approvalNode = (
     <div className="flex h-full items-center justify-center">
@@ -133,16 +136,16 @@ export function ApprovalStepNodeComponent({
       <Drawer.Trigger>{approvalNode}</Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Header>
-          <Drawer.Title>Approval</Drawer.Title>
-          <Drawer.Description>Approve/Reject step execution</Drawer.Description>
+          <Drawer.Title>{t('headings-approval')}</Drawer.Title>
+          <Drawer.Description>{t('descriptions-approve-reject-step-execution')}</Drawer.Description>
         </Drawer.Header>
         <Drawer.Body>
           <ButtonLayout.Root>
             <ButtonLayout.Primary>
-              <Button type="submit">Approve</Button>
+              <Button type="submit">{t('buttons-approve')}</Button>
             </ButtonLayout.Primary>
             <ButtonLayout.Secondary>
-              <Button variant="secondary">Cancel</Button>
+              <Button variant="secondary">{t('buttons-cancel')}</Button>
             </ButtonLayout.Secondary>
           </ButtonLayout.Root>
         </Drawer.Body>
@@ -150,7 +153,7 @@ export function ApprovalStepNodeComponent({
           <ButtonLayout.Root>
             <ButtonLayout.Secondary>
               <Drawer.Close asChild>
-                <Button variant="outline">Close</Button>
+                <Button variant="outline">{t('buttons-close')}</Button>
               </Drawer.Close>
             </ButtonLayout.Secondary>
           </ButtonLayout.Root>

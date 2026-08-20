@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { FC, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
@@ -16,6 +17,10 @@ export interface ViewSettingsProps {
 }
 
 const ViewSettings: FC<ViewSettingsProps> = ({ routes }) => {
+const t = useTranslations("view-preview-view-settings");
+
+  const toggleViewSettingsLabel = showSettings ? t('buttons-hide-view-settings') : t('buttons-show-view-settings')
+
   const [showSettings, setShowSettings] = useState(false)
   const [currentTheme, setCurrentTheme] = useState<Themes>(getTheme())
 
@@ -55,9 +60,9 @@ const ViewSettings: FC<ViewSettingsProps> = ({ routes }) => {
         iconOnly
         onClick={() => setShowSettings(current => !current)}
         className={css.showHideButton}
-        title={showSettings ? 'Hide view settings' : 'Show view settings'}
+        title={toggleViewSettingsLabel}
         tooltipProps={{
-          content: showSettings ? 'Hide view settings' : 'Show view settings'
+          content: toggleViewSettingsLabel
         }}
       >
         <IconV2 name={showSettings ? 'xmark' : 'settings'} />
@@ -68,8 +73,8 @@ const ViewSettings: FC<ViewSettingsProps> = ({ routes }) => {
           <Select<string>
             allowSearch
             options={viewOptions}
-            label="View"
-            placeholder="Select view"
+            label={t('labels-view')}
+            placeholder={t('placeholders-select-view')}
             value={currentView}
             onChange={navigate}
           />
@@ -78,8 +83,8 @@ const ViewSettings: FC<ViewSettingsProps> = ({ routes }) => {
 
           <Select<Themes>
             options={themeOptions}
-            placeholder="Select theme"
-            label="Theme"
+            placeholder={t('placeholders-select-theme')}
+            label={t('labels-theme')}
             value={currentTheme}
             onChange={onValueChange}
           />

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from 'react'
 
 import type { ColumnDef, ExpandedState, OnChangeFn, Row, RowSelectionState, SortingState } from '@tanstack/react-table'
@@ -52,6 +53,8 @@ const users: User[] = [
 ]
 
 export const DataTableDemo: React.FC = () => {
+const t = useTranslations("view-data-table-demo");
+
   // Row selection state
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
@@ -78,7 +81,7 @@ export const DataTableDemo: React.FC = () => {
     const user = row.original
     return (
       <div className="py-cn-3xs">
-        <p>This is a placeholder for expanded content for {user.name}</p>
+        <p>{t('messages-expanded-row-placeholder', { "userName": user.name })}</p>
       </div>
     )
   }
@@ -88,23 +91,23 @@ export const DataTableDemo: React.FC = () => {
     () => [
       {
         accessorKey: 'name',
-        header: 'Name',
+        header: t('columns-name'),
         enableSorting: true,
         cell: info => <div className="font-medium">{String(info.getValue())}</div>
       },
       {
         accessorKey: 'email',
-        header: 'Email',
+        header: t('columns-email'),
         enableSorting: true
       },
       {
         accessorKey: 'role',
-        header: 'Role',
+        header: t('columns-role'),
         enableSorting: false
       },
       {
         accessorKey: 'status',
-        header: 'Status',
+        header: t('columns-status'),
         enableSorting: true,
         cell: info => {
           const status = String(info.getValue())
@@ -122,11 +125,11 @@ export const DataTableDemo: React.FC = () => {
       },
       {
         accessorKey: 'lastLogin',
-        header: 'Last Login',
+        header: t('columns-last-login'),
         enableSorting: true
       }
     ],
-    []
+    [t]
   )
 
   // This function would typically make an API call to fetch sorted data

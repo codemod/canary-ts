@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useState } from 'react'
 
 import {
@@ -12,6 +13,8 @@ import {
 } from '@harnessio/ui/components'
 
 export const DraggableCardsDemo = () => {
+const t = useTranslations("view-draggable-cards-demo");
+
   // Sample card data
   const [cards, setCards] = useState<CardData[]>([
     {
@@ -20,16 +23,16 @@ export const DraggableCardsDemo = () => {
         <div className="flex w-full items-center justify-between">
           <span className="flex items-center">
             <IconV2 name="ai" size="md" />
-            <span className="ml-cn-xs">First Card</span>
+            <span className="ml-cn-xs">{t('cards-first-card-title')}</span>
           </span>
           <MoreActionsTooltip
             actions={[
               {
-                title: 'Action 1',
+                title: t('actions-action-1-title'),
                 onClick: () => {}
               },
               {
-                title: 'Action 2',
+                title: t('actions-action-2-title'),
                 onClick: () => {}
               }
             ]}
@@ -40,22 +43,22 @@ export const DraggableCardsDemo = () => {
         <div>
           <Select
             options={[
-              { label: 'AWS', value: 'aws' },
-              { label: 'GCP', value: 'gcp' },
-              { label: 'Azure', value: 'azure' },
-              { label: 'Kubernetes', value: 'k8s' }
+              { label: t('options-aws-label'), value: 'aws' },
+              { label: t('options-gcp-label'), value: 'gcp' },
+              { label: t('options-azure-label'), value: 'azure' },
+              { label: t('options-kubernetes-label'), value: 'k8s' }
             ]}
-            placeholder="Select infrastructure"
+            placeholder={t('forms-infrastructure-select-placeholder')}
             onChange={() => {}}
-            label="Infrastructure Settings"
+            label={t('forms-infrastructure-settings-label')}
           />
 
           <Accordion.Root type="single" collapsible>
             <Accordion.Item value="advanced">
-              <Accordion.Trigger>Advanced Settings</Accordion.Trigger>
+              <Accordion.Trigger>{t('accordion-advanced-settings-trigger')}</Accordion.Trigger>
               <Accordion.Content>
-                <Checkbox id="enable-monitoring" label="Enable monitoring" />
-                <Checkbox id="auto-scaling" label="Enable auto-scaling" />
+                <Checkbox id="enable-monitoring" label={t('checkboxes-enable-monitoring-label')} />
+                <Checkbox id="auto-scaling" label={t('checkboxes-enable-auto-scaling-label')} />
               </Accordion.Content>
             </Accordion.Item>
           </Accordion.Root>
@@ -64,22 +67,22 @@ export const DraggableCardsDemo = () => {
     },
     {
       id: '2',
-      title: 'Second Card',
-      description: 'This is the second card. Try reordering it.'
+      title: t('cards-second-card-title'),
+      description: t('cards-second-card-description')
     },
     {
       id: '3',
-      title: 'Third Card',
-      description: 'This is the third card. Drag and drop to reorder.'
+      title: t('cards-third-card-title'),
+      description: t('cards-third-card-description')
     }
   ])
 
   return (
     <Drawer.Root>
-      <Drawer.Trigger>Open</Drawer.Trigger>
+      <Drawer.Trigger>{t('buttons-open')}</Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Header>
-          <Drawer.Title>Environment</Drawer.Title>
+          <Drawer.Title>{t('headings-environment')}</Drawer.Title>
         </Drawer.Header>
         <Drawer.Body>
           <DraggableCardList cards={cards} setCards={setCards} />

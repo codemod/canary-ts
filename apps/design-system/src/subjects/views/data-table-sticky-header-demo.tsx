@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from 'react'
 
 import type { ColumnDef, ColumnPinningState, OnChangeFn, SortingState } from '@tanstack/react-table'
@@ -61,6 +62,8 @@ const useClientSorting = (data: Person[]) => {
 }
 
 export const DataTableStickyHeaderDemo: React.FC = () => {
+const t = useTranslations("view-data-table-sticky-header-demo");
+
   const basic = useClientSorting(people)
   const grouped = useClientSorting(people)
   const pinned = useClientSorting(people)
@@ -69,67 +72,67 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
 
   const basicColumns: ColumnDef<Person>[] = useMemo(
     () => [
-      { id: 'name', accessorKey: 'name', header: 'Name', enableSorting: true },
-      { id: 'age', accessorKey: 'age', header: 'Age', enableSorting: true },
-      { id: 'visits', accessorKey: 'visits', header: 'Visits', enableSorting: true },
+      { id: 'name', accessorKey: 'name', header: t('columns-name'), enableSorting: true },
+      { id: 'age', accessorKey: 'age', header: t('columns-age'), enableSorting: true },
+      { id: 'visits', accessorKey: 'visits', header: t('columns-visits'), enableSorting: true },
       {
         id: 'status',
         accessorKey: 'status',
-        header: 'Status',
+        header: t('columns-status'),
         enableSorting: true,
         cell: info => statusBadge(info.getValue())
       },
-      { id: 'profileProgress', accessorKey: 'profileProgress', header: 'Profile Progress', enableSorting: true }
+      { id: 'profileProgress', accessorKey: 'profileProgress', header: t('columns-profile-progress'), enableSorting: true }
     ],
-    []
+    [t]
   )
 
   const groupedColumns: ColumnDef<Person>[] = useMemo(
     () => [
-      { id: 'name', accessorKey: 'name', header: 'Name', enableSorting: true },
+      { id: 'name', accessorKey: 'name', header: t('columns-name'), enableSorting: true },
       {
         id: 'info',
-        header: 'Info',
+        header: t('columns-info'),
         enableSorting: false,
         columns: [
-          { id: 'age', accessorKey: 'age', header: 'Age', enableSorting: true },
-          { id: 'visits', accessorKey: 'visits', header: 'Visits', enableSorting: true },
+          { id: 'age', accessorKey: 'age', header: t('columns-age'), enableSorting: true },
+          { id: 'visits', accessorKey: 'visits', header: t('columns-visits'), enableSorting: true },
           {
             id: 'status',
             accessorKey: 'status',
-            header: 'Status',
+            header: t('columns-status'),
             enableSorting: true,
             cell: info => statusBadge(info.getValue())
           },
-          { id: 'profileProgress', accessorKey: 'profileProgress', header: 'Profile Progress', enableSorting: true }
+          { id: 'profileProgress', accessorKey: 'profileProgress', header: t('columns-profile-progress'), enableSorting: true }
         ]
       }
     ],
-    []
+    [t]
   )
 
   const wideColumns: ColumnDef<Person>[] = useMemo(
     () => [
-      { id: 'name', accessorKey: 'name', header: 'Name', size: 180, enableSorting: true },
-      { id: 'age', accessorKey: 'age', header: 'Age', size: 140, enableSorting: true },
-      { id: 'visits', accessorKey: 'visits', header: 'Visits', size: 160, enableSorting: true },
+      { id: 'name', accessorKey: 'name', header: t('columns-name'), size: 180, enableSorting: true },
+      { id: 'age', accessorKey: 'age', header: t('columns-age'), size: 140, enableSorting: true },
+      { id: 'visits', accessorKey: 'visits', header: t('columns-visits'), size: 160, enableSorting: true },
       {
         id: 'profileProgress',
         accessorKey: 'profileProgress',
-        header: 'Profile Progress',
+        header: t('columns-profile-progress'),
         size: 200,
         enableSorting: true
       },
       {
         id: 'status',
         accessorKey: 'status',
-        header: 'Status',
+        header: t('columns-status'),
         size: 140,
         enableSorting: false,
         cell: info => statusBadge(info.getValue())
       }
     ],
-    []
+    [t]
   )
 
   return (
@@ -137,10 +140,8 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
       <SandboxLayout.Content className="w-full max-w-[900px] justify-center">
         <Layout.Vertical gap="2xl" className="w-full">
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Sticky header</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Scroll the table body — the header stays pinned and opaque, including on sortable-header hover.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-sticky-header')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-sticky-header-behavior')}</Text>
             <DataTable<Person>
               columns={basicColumns}
               data={basic.sortedData}
@@ -153,11 +154,8 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Sticky grouped headers</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Both header rows stick with a continuous opaque background — body rows must not show through the gap
-              between the group row and the leaf row.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-sticky-grouped-headers')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-sticky-grouped-headers-behavior')}</Text>
             <DataTable<Person>
               columns={groupedColumns}
               data={grouped.sortedData}
@@ -170,11 +168,8 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
           </Layout.Vertical>
 
           <Layout.Vertical gap="md">
-            <Text variant="heading-subsection">Sticky header + pinned columns</Text>
-            <Text variant="body-normal" color="foreground-3">
-              Scroll vertically and horizontally — the header and the pinned columns stay in place, and the top-left
-              corner cells layer above both.
-            </Text>
+            <Text variant="heading-subsection">{t('headings-sticky-header-with-pinned-columns')}</Text>
+            <Text variant="body-normal" color="foreground-3">{t('descriptions-sticky-header-with-pinned-columns-behavior')}</Text>
             <div style={{ width: 640, maxWidth: '100%' }}>
               <DataTable<Person>
                 columns={wideColumns}
@@ -188,20 +183,23 @@ export const DataTableStickyHeaderDemo: React.FC = () => {
               />
             </div>
             <Text variant="caption-light">
-              Column pinning: left [&quot;name&quot;], right [&quot;status&quot;] —{' '}
-              <button
-                type="button"
-                className="underline"
-                onClick={() =>
-                  setColumnPinning(prev =>
-                    prev.left?.length || prev.right?.length
-                      ? { left: [], right: [] }
-                      : { left: ['name'], right: ['status'] }
-                  )
-                }
-              >
-                toggle pinning
-              </button>
+              {t('captions-column-pinning-state', {
+                togglePinning: chunks => (
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() =>
+                      setColumnPinning(prev =>
+                        prev.left?.length || prev.right?.length
+                          ? { left: [], right: [] }
+                          : { left: ['name'], right: ['status'] }
+                      )
+                    }
+                  >
+                    {chunks}
+                  </button>
+                )
+              })}
             </Text>
           </Layout.Vertical>
         </Layout.Vertical>

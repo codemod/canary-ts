@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Table } from '@harnessio/ui/components'
 import { SandboxLayout } from '@harnessio/views'
 
@@ -56,17 +57,32 @@ const users: User[] = [
 ]
 
 export const TableV2Demo: React.FC = () => {
+const t = useTranslations("view-table-v2-demo");
+
+  const roleLabels: Record<User['role'], string> = {
+    Admin: t('roles-admin'),
+    Developer: t('roles-developer'),
+    Designer: t('roles-designer'),
+    'Product Manager': t('roles-product-manager')
+  }
+
+  const statusLabels: Record<User['status'], string> = {
+    active: t('statuses-active'),
+    inactive: t('statuses-inactive'),
+    pending: t('statuses-pending')
+  }
+
   return (
     <SandboxLayout.Main className="items-center justify-center">
       <SandboxLayout.Content className="max-w-[600px] items-center justify-center">
         <Table.Root size="compact">
           <Table.Header>
             <Table.Row>
-              <Table.Head>Name</Table.Head>
-              <Table.Head>Email</Table.Head>
-              <Table.Head>Role</Table.Head>
-              <Table.Head>Status</Table.Head>
-              <Table.Head>Last Login</Table.Head>
+              <Table.Head>{t('columns-name')}</Table.Head>
+              <Table.Head>{t('columns-email')}</Table.Head>
+              <Table.Head>{t('columns-role')}</Table.Head>
+              <Table.Head>{t('columns-status')}</Table.Head>
+              <Table.Head>{t('columns-last-login')}</Table.Head>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -74,8 +90,8 @@ export const TableV2Demo: React.FC = () => {
               <Table.Row key={user.id}>
                 <Table.Cell className="font-medium">{user.name}</Table.Cell>
                 <Table.Cell>{user.email}</Table.Cell>
-                <Table.Cell>{user.role}</Table.Cell>
-                <Table.Cell>{user.status}</Table.Cell>
+                <Table.Cell>{roleLabels[user.role]}</Table.Cell>
+                <Table.Cell>{statusLabels[user.status]}</Table.Cell>
                 <Table.Cell>{user.lastLogin}</Table.Cell>
               </Table.Row>
             ))}
